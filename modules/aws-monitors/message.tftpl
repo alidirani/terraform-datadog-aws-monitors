@@ -1,0 +1,15 @@
+%{ if warning_handles != "" ~}
+{{#is_warning}}:warning: *${title}*${subject}: {{value}} (warning at {{warn_threshold}})
+${warning_handles}{{/is_warning}}
+%{ endif ~}
+{{#is_alert}}${urgent ? ":rotating_light: *URGENT*" : ":red_circle:"} *${title}*${subject}: {{value}} (alert at {{threshold}})
+${alert_handles}{{/is_alert}}
+{{#is_recovery}}:white_check_mark: Recovered: *${title}*${subject}
+${alert_handles}{{/is_recovery}}
+%{ if description != "" ~}
+${description}
+%{ endif ~}
+Graph: {{link_to_graph}}
+%{ if runbook != "" ~}
+Runbook: ${runbook}
+%{ endif ~}
